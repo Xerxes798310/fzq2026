@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>FlowLite - 轻量级流程建模工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <div class="sidebar">
+    <h3 class="panel-title">组件工具栏</h3>
+    <div class="tool" draggable="true" data-type="start">开始</div>
+    <div class="tool" draggable="true" data-type="process">流程</div>
+    <div class="tool" draggable="true" data-type="decision">判断</div>
+    
+    <div class="guide-text">
+      <hr>
+      <p>操作说明：</p>
+      <ol>
+        <li>从此处拖拽节点到画布</li>
+        <li>点击蓝点拖拽连线</li>
+        <li>选中节点修改属性</li>
+      </ol>
+    </div>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <div class="panel">
+    <h3 class="panel-title">属性面板</h3>
+    
+    <label class="input-label">节点文字：</label>
+    <input id="nodeText" placeholder="点击节点后修改">
+
+    <div class="button-group">
+      <button onclick="flow.save()">保存项目 (JSON)</button>
+      <button onclick="flow.exportImage()">导出 PNG 图片</button>
+      <button onclick="flow.validate()" class="btn-primary">校验流程合法性</button>
+    </div>
+
+    <hr>
+
+    <div class="file-ops">
+      <label class="input-label">加载本地文件：</label>
+      <input type="file" id="fileInput">
+      <button onclick="loadFile()">打开文件</button>
+    </div>
+
+    <hr>
+
+    <button onclick="flow.deleteSelected()" class="btn-danger">删除选中元素</button>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script>
+// 文件读取辅助函数
+function loadFile(){
+  const file = document.getElementById("fileInput").files[0];
+  if (!file) {
+    alert("请先选择一个 .json 文件");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = e => flow.load(e.target.result);
+  reader.readAsText(file);
+}
+</script>
+
+</body>
+</html>

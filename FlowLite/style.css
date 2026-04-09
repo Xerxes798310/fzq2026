@@ -1,0 +1,158 @@
+/* 全局重置 */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  color: #333;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* 面板公共样式 */
+.sidebar, .panel {
+  width: 200px;
+  background: #f8f9fa;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 左侧特定样式 */
+.sidebar {
+  border-right: 1px solid #dcdfe6;
+}
+
+/* 右侧特定样式 */
+.panel {
+  width: 240px;
+  border-left: 1px solid #dcdfe6;
+}
+
+/* 标题样式 */
+.panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #409eff;
+  text-align: center;
+  color: #2c3e50;
+}
+
+/* 工具组件样式 */
+.tool {
+  background: #fff;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  cursor: grab;
+  text-align: center;
+  font-size: 14px;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.tool:hover {
+  border-color: #409eff;
+  color: #409eff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tool:active {
+  cursor: grabbing;
+}
+
+/* 画布区域 */
+canvas {
+  flex: 1;
+  background: #ffffff;
+  /* 网格背景效果可以在 JS 绘制，也可以通过 CSS 简单实现 */
+  background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 输入框与标签 */
+.input-label {
+  font-size: 13px;
+  color: #606266;
+  margin-bottom: 8px;
+  display: block;
+}
+
+input[type="text"], 
+input#nodeText {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #409eff;
+}
+
+/* 按钮样式 */
+button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #f2f6fc;
+  border-color: #c0c4cc;
+}
+
+.btn-primary {
+  background: #409eff;
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #66b1ff;
+}
+
+.btn-danger {
+  color: #f56c6c;
+  border-color: #fbc4c4;
+}
+
+.btn-danger:hover {
+  background: #fef0f0;
+  border-color: #f56c6c;
+}
+
+/* 操作说明文本 */
+.guide-text {
+  margin-top: auto;
+  font-size: 12px;
+  color: #909399;
+  line-height: 1.6;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ebeef5;
+  margin: 15px 0;
+}
